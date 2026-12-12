@@ -7,38 +7,42 @@
   <title>brochures-store-application</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
   <script>try{var d=document.documentElement,t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.classList.add("js")}catch(e){}</script>
 </head>
 <body>
-  <div id="loader" class="loader" role="status" aria-live="polite"><div class="spin"><span class="ring"></span><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#b5838d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></div><span class="sr">Loading</span></div>
+  <div id="loader" class="loader" role="status" aria-live="polite"><div class="spin"><span class="ring"></span><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#b5838d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></div><span class="sr" data-i18n="loading">Loading</span></div>
   <div id="webgl" aria-hidden="true"></div>
 
   <header class="top">
     <div class="titlebar-row">
       <h1>brochures-store-application</h1>
-      <button id="themeBtn" class="retro" aria-label="Switch between light and dark theme">Light</button>
+      <button id="themeBtn" class="retro" aria-label="Switch between light and dark theme" data-i18n-attr="aria-label:theme"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 4a12 12 0 0 1 0 24z" fill="currentColor"/></svg></button>
     </div>
-    <nav class="bookmarks" aria-label="All one hundred brochure sites">
-      <a class="retro fixed" href="index.html" title="Home" aria-label="Home" aria-current="page"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#7bb38d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></a>
-      <a class="retro fixed" href="reference.html" title="Reference" aria-label="Reference"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="11" height="7"/><rect x="17" y="13" width="12" height="6"/><rect x="17" y="23" width="12" height="6"/><path d="M8.5 10v16M8.5 16h8.5M8.5 26h8.5"/></svg></a>
-      <a class="retro fixed" href="intro.html" title="Intro" aria-label="Intro"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22"/><path d="M13 11l8 5-8 5z" fill="currentColor"/></svg></a>
-      <a class="retro fixed" href="sitemap.html" title="Sitemap" aria-label="Sitemap"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="11" y="3" width="10" height="7"/><rect x="1.5" y="22" width="9" height="7"/><rect x="11.5" y="22" width="9" height="7"/><rect x="21.5" y="22" width="9" height="7"/><path d="M16 10v6M6 22v-6h20v6M16 16v6"/></svg></a>
+    <nav class="bookmarks" aria-label="All one hundred brochure sites" data-i18n-attr="aria-label:navLabel">
+      <a class="retro fixed" href="index.html" title="Home" aria-label="Home" data-i18n-attr="title:nav_home;aria-label:nav_home" aria-current="page"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#7bb38d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#8e6bbf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></a>
+      <a class="retro fixed" href="reference.html" title="Reference" aria-label="Reference" data-i18n-attr="title:nav_reference;aria-label:nav_reference"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="3" width="11" height="7"/><rect x="17" y="13" width="12" height="6"/><rect x="17" y="23" width="12" height="6"/><path d="M8.5 10v16M8.5 16h8.5M8.5 26h8.5"/></svg></a>
+      <a class="retro fixed" href="intro.html" title="Intro" aria-label="Intro" data-i18n-attr="title:nav_intro;aria-label:nav_intro"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22"/><path d="M13 11l8 5-8 5z" fill="currentColor"/></svg></a>
+      <a class="retro fixed" href="sitemap.html" title="Sitemap" aria-label="Sitemap" data-i18n-attr="title:nav_sitemap;aria-label:nav_sitemap"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="11" y="3" width="10" height="7"/><rect x="1.5" y="22" width="9" height="7"/><rect x="11.5" y="22" width="9" height="7"/><rect x="21.5" y="22" width="9" height="7"/><path d="M16 10v6M6 22v-6h20v6M16 16v6"/></svg></a>
+      <a class="retro fixed" href="release.html" title="Releases" aria-label="Releases" data-i18n-attr="title:nav_releases;aria-label:nav_releases"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 4h11l13 13-11 11L4 15z"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg></a>
+      <a class="retro fixed" href="bookmarks.html" title="Bookmarks" aria-label="Bookmarks" data-i18n-attr="title:nav_bookmarks"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M8 3h16v26l-8-7-8 7z"/></svg><span class="bm-count" data-bm-count hidden>0</span></a>
       <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
     </nav>
   </header>
 
   <main id="top">
     <div class="toolbar">
-      <div id="pager" class="pager" role="navigation" aria-label="Pages"></div>
+      <div id="pager" class="pager" role="navigation" aria-label="Pages" data-i18n-attr="aria-label:pages"></div>
       <button id="reopen" class="retro" hidden>Reopen closed (0)</button>
     </div>
     <section id="rows" class="rows"></section>
   </main>
 
-  <footer>&copy; <span id="year">2026</span> brochures-store-application. All rights reserved.</footer>
+  <footer data-i18n="footer">&copy; <span id="year">2026</span> brochures-store-application. All rights reserved.</footer>
 
   <script src="https://unpkg.com/three@0.118.0/build/three.js"></script>
   <script src="common.js"></script>
+  <script src="cards.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
