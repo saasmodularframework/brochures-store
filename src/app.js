@@ -6,22 +6,10 @@
   var rowsEl = document.getElementById('rows'), pagerEl = document.getElementById('pager');
   var reopenBtn = document.getElementById('reopen');
 
-  var ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7l9-3v21l-9 3z" fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M11 4l10 3v21l-10-3z" fill="#f2e8cf" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/><path d="M21 7l9-3v21l-9 3z" fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg>';
-
   function cols() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'), 10) || 5; }
   var lastCols = cols();
 
-  function cardHTML(s) {
-    return '<article class="card" data-id="' + s.id + '" style="--s1:' + s.colors[0] + ';--s2:' + s.colors[1] + '">' +
-      '<div class="tbar"><span class="btns">' +
-      '<button class="wb close" data-act="close" title="Close" aria-label="Close">&#10005;</button>' +
-      '<button class="wb" data-act="min" title="Minimize / restore" aria-label="Minimize or restore">&#8211;</button>' +
-      '<button class="wb" data-act="max" title="Full screen / restore" aria-label="Full screen or restore">&#9633;</button>' +
-      '</span><span class="tt">brochure-' + pad(s.id) + '.exe</span></div>' +
-      '<div class="win"><span class="icon">' + ICON + '</span>' +
-      '<div class="body"><img src="example.gif" alt="template" width="240" height="180" draggable="false"></div></div>' +
-      '<a class="redir" href="' + s.href + '">' + s.title + '</a></article>';
-  }
+  var cardHTML = BS.cardHTML;   
   function rowHTML(list, dir) {
     var k = Math.max(2, Math.ceil(cols() / list.length) + 1), cells = '';
     for (var d = 0; d < k; d++) list.forEach(function (s) {
@@ -35,13 +23,19 @@
     var r1 = items.filter(function (s) { return s.id <= start + PER_ROW; });
     var r2 = items.filter(function (s) { return s.id > start + PER_ROW; });
     rowsEl.innerHTML = (r1.length ? rowHTML(r1, 'ltr') : '') + (r2.length ? rowHTML(r2, 'rtl') : '');
-    var p = '<button class="retro" data-p="' + Math.max(1, page - 1) + '">&laquo; Prev</button>';
-    for (var i = 1; i <= PAGES; i++) p += '<button class="retro" data-p="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
-    p += '<button class="retro" data-p="' + Math.min(PAGES, page + 1) + '">Next &raquo;</button>';
-    pagerEl.innerHTML = p;
-    reopenBtn.hidden = closed.size === 0;
-    reopenBtn.textContent = 'Reopen closed (' + closed.size + ')';
+    renderPager(); labels();
   }
+  function renderPager() {
+    var p = '<button class="retro" data-p="' + Math.max(1, page - 1) + '">' + I18N.t('prev') + '</button>';
+    for (var i = 1; i <= PAGES; i++) p += '<button class="retro" data-p="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+    p += '<button class="retro" data-p="' + Math.min(PAGES, page + 1) + '">' + I18N.t('next') + '</button>';
+    pagerEl.innerHTML = p;
+  }
+  function labels() {
+    reopenBtn.hidden = closed.size === 0;
+    reopenBtn.textContent = I18N.t('reopen', { n: closed.size });
+  }
+  document.addEventListener('langchange', function () { renderPager(); labels(); });  
   pagerEl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-p]'); if (!b) return;
     page = +b.dataset.p; render();
@@ -49,59 +43,13 @@
   });
   reopenBtn.onclick = function () { closed.clear(); render(); };
 
-  rowsEl.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]'); if (!b) return;
-    var card = b.closest('.card'), id = card.dataset.id, act = b.dataset.act;
-    if (act === 'close') { closed.add(+id); render(); }
-    if (act === 'min') {
-      var on = !card.classList.contains('min');
-      rowsEl.querySelectorAll('.card[data-id="' + id + '"]').forEach(function (c) { c.classList.toggle('min', on); });
-    }
-    if (act === 'max') {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else { card.classList.remove('min'); if (card.requestFullscreen) card.requestFullscreen(); }
-    }
-  });
-  // Enlarged (full screen) card: replace the gif with light.mp4 / dark.mp4 by theme
-  function themeName() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-  function setMedia(card, on) {
-    var body = card.querySelector('.body'); if (!body) return;
-    var v = body.querySelector('video');
-    if (!on) {
-      if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
-      body.classList.remove('has-video'); card.classList.remove('vid');
-      return;
-    }
-    if (!v) {
-      v = document.createElement('video');
-      v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.controls = false;
-      v.setAttribute('muted', ''); v.setAttribute('autoplay', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Preview video');
-      v.addEventListener('error', function () { body.classList.remove('has-video'); card.classList.remove('vid'); v.remove(); }); // missing file: keep the gif
-      v.addEventListener('loadeddata', function () { var q = v.play(); if (q && q.catch) q.catch(function () {}); });
-      body.appendChild(v);
-    }
-    v.src = themeName() + '.mp4';
-    body.classList.add('has-video'); card.classList.add('vid');
-    var p = v.play(); if (p && p.catch) p.catch(function () {});
-  }
-  document.addEventListener('themechange', function () {
-    var full = document.fullscreenElement;
-    if (full && full.classList && full.classList.contains('card')) setMedia(full, true);
-  });
-  function checkCols() { 
+  BS.bindCards(rowsEl, { onClose: function (id) { closed.add(id); render(); } });
+  function checkCols() {
     if (document.fullscreenElement) return;
     var c = cols(); if (c !== lastCols) { lastCols = c; render(); }
   }
   addEventListener('resize', checkCols);
-  document.addEventListener('fullscreenchange', function () {
-    rowsEl.querySelectorAll('.card').forEach(function (c) { setMedia(c, c === document.fullscreenElement); });
-    rowsEl.querySelectorAll('[data-act="max"]').forEach(function (b) {
-      var full = b.closest('.card') === document.fullscreenElement;
-      b.innerHTML = full ? '&#10064;' : '&#9633;';
-      b.title = full ? 'Restore' : 'Full screen / restore';
-    });
-    checkCols();
-  });
+  document.addEventListener('fullscreenchange', checkCols);
 
   render();
 
