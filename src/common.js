@@ -1,41 +1,41 @@
 (function () {
   var TOTAL = 100;
   var URLS = [
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
-    'https://mobile-apps-server.onrender.com', // 06
-    'https://mobile-apps-server.onrender.com', // 07
-    'https://mobile-apps-server.onrender.com', // 08
-    'https://mobile-apps-server.onrender.com', // 09
-    'https://mobile-apps-server.onrender.com', // 10
-    'https://mobile-apps-server.onrender.com', // 11
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
+    'https://mobile-apps-server.vercel.app', // 06
+    'https://mobile-apps-server.vercel.app', // 07
+    'https://mobile-apps-server.vercel.app', // 08
+    'https://mobile-apps-server.vercel.app', // 09
+    'https://mobile-apps-server.vercel.app', // 10
+    'https://mobile-apps-server.vercel.app', // 11
     'https://github.com/saasmodularframework/scenery-attributive', // 02
     'https://github.com/saasmodularframework/repair-catalogue', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
     'https://github.com/saasmodularframework/oulad-predictive-analytics', // 06
-    'https://mobile-apps-server.onrender.com', // 07
+    'https://mobile-apps-server.vercel.app', // 07
     'https://github.com/saasmodularframework/droughts-sustainability', // 08
-    'https://mobile-apps-server.onrender.com', // 09
+    'https://mobile-apps-server.vercel.app', // 09
     'https://github.com/saasmodularframework/admin-matrix-dashboard', // 10
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
-    'https://mobile-apps-server.onrender.com', // 06
-    'https://mobile-apps-server.onrender.com', // 07
-    'https://mobile-apps-server.onrender.com', // 08
-    'https://mobile-apps-server.onrender.com', // 08
-    'https://mobile-apps-server.onrender.com', // 10
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
+    'https://mobile-apps-server.vercel.app', // 06
+    'https://mobile-apps-server.vercel.app', // 07
+    'https://mobile-apps-server.vercel.app', // 08
+    'https://mobile-apps-server.vercel.app', // 08
+    'https://mobile-apps-server.vercel.app', // 10
     'https://github.com/saasmodularframework/nodejs-shopping-cart', // 11
     'https://github.com/saasmodularframework/azure-java-appm', // 12
     'https://github.com/saasmodularframework/travel-recommendation', // 13
@@ -60,43 +60,43 @@
     'https://github.com/saasmodularframework/backend-nodejs-capstone', // 32
     'https://github.com/saasmodularframework/back-end-development-capstone', // 33
     'https://github.com/saasmodularframework/dealer-evaluation', // 34
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
-    'https://mobile-apps-server.onrender.com', // 06
-    'https://mobile-apps-server.onrender.com', // 07
-    'https://mobile-apps-server.onrender.com', // 08
-    'https://mobile-apps-server.onrender.com', // 09
-    'https://mobile-apps-server.onrender.com', // 10
-    'https://mobile-apps-server.onrender.com', // 11
-    'https://mobile-apps-server.onrender.com', // 12
-    'https://mobile-apps-server.onrender.com', // 13
-    'https://mobile-apps-server.onrender.com', // 14
-    'https://mobile-apps-server.onrender.com', // 15
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
+    'https://mobile-apps-server.vercel.app', // 06
+    'https://mobile-apps-server.vercel.app', // 07
+    'https://mobile-apps-server.vercel.app', // 08
+    'https://mobile-apps-server.vercel.app', // 09
+    'https://mobile-apps-server.vercel.app', // 10
+    'https://mobile-apps-server.vercel.app', // 11
+    'https://mobile-apps-server.vercel.app', // 12
+    'https://mobile-apps-server.vercel.app', // 13
+    'https://mobile-apps-server.vercel.app', // 14
+    'https://mobile-apps-server.vercel.app', // 15
     'https://github.com/saasmodularframework/laravel-application', // 35
     'https://github.com/saasmodularframework/goods-store-website', // 36
     'https://github.com/saasmodularframework/display-workflow-utility', // 37
     'https://github.com/saasmodularframework/routes-dynamic-website', // 38
     'https://github.com/saasmodularframework/textual-jigsaw-application', // 39
     'https://github.com/saasmodularframework/charts-analytics-application', // 40
-    'https://brochures-store.onrender.com/', // 41
+    'https://brochures-store.vercel.app/', // 41
     'https://github.com/saasmodularframework/reviews-system-microservices-application', // 42
     'https://github.com/saasmodularframework/java-springboot-application', // 43
     'https://github.com/saasmodularframework/stickers-transfer-application', // 44
     'https://github.com/saasmodularframework/java-library-application', // 45
     'https://github.com/saasmodularframework/data-systems-application', // 46
-    'https://mobile-apps-server.onrender.com', // 01
-    'https://mobile-apps-server.onrender.com', // 02
-    'https://mobile-apps-server.onrender.com', // 03
-    'https://mobile-apps-server.onrender.com', // 04
-    'https://mobile-apps-server.onrender.com', // 05
+    'https://mobile-apps-server.vercel.app', // 01
+    'https://mobile-apps-server.vercel.app', // 02
+    'https://mobile-apps-server.vercel.app', // 03
+    'https://mobile-apps-server.vercel.app', // 04
+    'https://mobile-apps-server.vercel.app', // 05
     'https://github.com/saasmodularframework/websites-css-preprocessing', // 47
     'https://github.com/saasmodularframework/flask-application', // 48
     'https://github.com/saasmodularframework/query-filtering-swiftui', // 49

@@ -101,7 +101,7 @@ npx serve build
 
 `build.js` uses the site's public address for `sitemap.xml` and `robots.txt`, taken from
 the `SITE_URL` environment variable, then `RENDER_EXTERNAL_URL`, then the default
-`https://brochures-store-application.onrender.com`.
+`https://brochures-store-application.vercel.app`.
 
 ## Deploy (Render)
 

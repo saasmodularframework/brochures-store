@@ -3,7 +3,7 @@ const root = __dirname, out = path.join(root, 'build');
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'src'), out, { recursive: true });
 
-const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://brochures-store-application.onrender.com').replace(/\/$/, '');
+const site = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://brochures-store-application.vercel.app').replace(/\/$/, '');
 
 let URLS = [];
 try { URLS = new Function('return ' + /var URLS = (\[[\s\S]*?\n  \]);/.exec(fs.readFileSync(path.join(root, 'src', 'common.js'), 'utf8'))[1])(); }
